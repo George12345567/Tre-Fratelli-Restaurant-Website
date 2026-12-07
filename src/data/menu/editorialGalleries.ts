@@ -4,6 +4,7 @@ export interface EditorialPhoto {
     it: string;
     en: string;
   };
+  objectPosition?: 'top' | 'center';
 }
 
 const seafoodStartersGallery: EditorialPhoto[] = [
@@ -34,24 +35,24 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Antipasti di Terra ──
   'anti-terra': [
     {
-      src: '/images/dishes/antipasti/tagliere-salumi-parma.webp',
+      src: '/images/gallery/affettato-misto-gnocco-fritto.webp',
       caption: {
-        it: 'Gran Tagliere di Salumi Nostrani con Gnocco Fritto',
+        it: 'Affettato Misto Nostrano con Gnocco Fritto Caldo',
         en: 'Artisanal Italian Cured Meats Platter with Warm Gnocco Fritto',
       },
     },
     {
-      src: '/images/dishes/antipasti/tagliere-formaggi-burrata.webp',
+      src: '/images/gallery/tagliere-formaggi-fichi-india.webp',
       caption: {
-        it: 'Burrata Pugliese Fresca & Formaggi Selezionati',
-        en: 'Fresh Pugliese Burrata & Selected Artisanal Cheeses',
+        it: 'Formaggi Misti Selezionati con Fichi d’India, Agrumi & Olive',
+        en: 'Mixed Selected Italian Cheeses with Prickly Pears, Citrus & Olives',
       },
     },
     {
-      src: '/images/dishes/antipasti/bruschette-tradizionali-pomodoro.webp',
+      src: '/images/gallery/tagliere-formaggi-piatto-blu.webp',
       caption: {
-        it: 'Bruschette Tradizionali al Pomodoro San Marzano & Basilico',
-        en: 'Traditional San Marzano Tomato & Fresh Basil Bruschette',
+        it: 'Gran Tagliere di Formaggi con Pomodori Secchi & Olive',
+        en: 'Artisanal Cheese Board with Sun-Dried Tomatoes & Olives',
       },
     },
   ],
@@ -59,6 +60,24 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Antipasti di Mare & Crudité ──
   'anti-mare': seafoodStartersGallery,
   'raw-crudite': seafoodStartersGallery,
+
+  // ── Specialità al Forno & Paella ──
+  'primi-crosta': [
+    {
+      src: '/images/gallery/paella-di-mare-padella.webp',
+      caption: {
+        it: 'Paella di Pesce x2 Persone con Scampi & Gamberoni',
+        en: 'Traditional Seafood Paella for 2 with Scampi & Prawns',
+      },
+    },
+    {
+      src: '/images/gallery/paella-di-mare-servizio.webp',
+      caption: {
+        it: 'Paella di Mare Fumante Pronta per la Tavola',
+        en: 'Steaming Seafood Paella Ready for Table Sharing',
+      },
+    },
+  ],
 
   // ── Primi di Mare ──
   'primi-mare': [
@@ -113,17 +132,25 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Pesce Fresco ──
   'sec-pesce': [
     {
+      src: '/images/gallery/grigliata-mista-pesce-trio.webp',
+      caption: {
+        it: 'Grigliata Mista di Pesce Fresco del Giorno',
+        en: 'Fresh Daily Mixed Mediterranean Seafood Grill',
+      },
+    },
+    {
+      src: '/images/gallery/sala-servizio-grigliata-mare.webp',
+      caption: {
+        it: 'Tre Portate di Grigliata di Pesce Servite in Sala',
+        en: 'Three Grilled Seafood Platters Served Fresh in Our Dining Hall',
+      },
+      objectPosition: 'top',
+    },
+    {
       src: '/images/dishes/secondi-piatti/astice-gamberoni-alla-brace.webp',
       caption: {
         it: 'Astice & Gamberoni Reali alla Griglia',
         en: 'Grilled Royal Lobster & King Prawns',
-      },
-    },
-    {
-      src: '/images/dishes/secondi-piatti/grigliata-mista-pesce-calamari.webp',
-      caption: {
-        it: 'Grigliata Mista del Mare con Calamari & Gamberi',
-        en: 'Mixed Catch Seafood Grill with Calamari & Prawns',
       },
     },
   ],
@@ -131,24 +158,24 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Pizze Tradizionali ──
   'piz-classiche': [
     {
+      src: '/images/gallery/pizze-tre-fratelli-pass.webp',
+      caption: {
+        it: 'Pizze Tre Fratelli Appena Sfornate al Pass',
+        en: 'Tre Fratelli House Pizzas Fresh from the Wood-Fired Oven',
+      },
+    },
+    {
+      src: '/images/gallery/pizza-tre-fratelli-dettaglio.webp',
+      caption: {
+        it: 'Pizza Tre Fratelli con Crudo, Rucola, Grana & Pomodorini',
+        en: 'Tre Fratelli Signature Pizza with Parma Ham, Rocket & Grana',
+      },
+    },
+    {
       src: '/images/dishes/pizza/pizza-margherita-crudo-cornicione.webp',
       caption: {
         it: 'Pizza Margherita Verace con Cornicione a Canotto',
         en: 'Authentic Neapolitan Margherita with Puffy Crust',
-      },
-    },
-    {
-      src: '/images/dishes/pizza/pizza-tre-fratelli-parma.webp',
-      caption: {
-        it: 'Pizza Tre Fratelli con Prosciutto di Parma & Burrata',
-        en: 'Tre Fratelli Signature Pizza with Parma Ham & Burrata',
-      },
-    },
-    {
-      src: '/images/dishes/pizza/pizza-salsiccia-friarielli.webp',
-      caption: {
-        it: 'Pizza con Salsiccia Nostrana & Friarielli Napoletani',
-        en: 'Neapolitan Sourdough Pizza with Sausage & Wild Friarielli',
       },
     },
   ],
@@ -156,10 +183,17 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Grandi Insalatone ──
   'con-insalatone': [
     {
-      src: '/images/dishes/contorni-insalate/insalata-mediterranea-parmigiano.webp',
+      src: '/images/gallery/insalata-straccetti-manzo-alto.webp',
       caption: {
-        it: 'Insalata Mediterranea con Scaglie di Parmigiano Reggiano',
-        en: 'Mediterranean Garden Salad with Parmigiano Flakes',
+        it: 'Insalatona di Carne con Bufala & Scaglie di Formaggio',
+        en: 'Beef Strips, Buffalo Mozzarella & Shaved Cheese Salad',
+      },
+    },
+    {
+      src: '/images/gallery/insalata-straccetti-manzo-angolata.webp',
+      caption: {
+        it: 'Straccetti di Manzo Glassati con Lattuga Fresca & Agrumi',
+        en: 'Balsamic-Glazed Beef Strips Salad with Fresh Citrus',
       },
     },
     {
@@ -167,13 +201,6 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
       caption: {
         it: 'Insalata di Mare Fresca con Calamari & Polpo',
         en: 'Fresh Seafood Salad with Squid and Marinated Octopus',
-      },
-    },
-    {
-      src: '/images/dishes/contorni-insalate/straccetti-manzo-misticanza.webp',
-      caption: {
-        it: 'Insalata con Straccetti di Manzo & Pomodorini',
-        en: 'Warm Beef Strips Salad with Cherry Tomatoes and Greens',
       },
     },
   ],

@@ -1,4 +1,4 @@
-import { isMonday } from '@/data/restaurantSchedule';
+import { isMondayDinnerClosed } from '@/data/restaurantSchedule';
 import type { Locale } from '@/i18n/routing';
 import {
   DINNER_SLOTS,
@@ -111,7 +111,7 @@ export function validateReservationInput(raw: unknown): ReservationValidationRes
   const time = sanitizeSingleLine(record.time);
   const validSlots: readonly string[] = service === 'lunch' ? LUNCH_SLOTS : DINNER_SLOTS;
 
-  if (isMonday(date) && (service === 'dinner' || !(LUNCH_SLOTS as readonly string[]).includes(time))) {
+  if (isMondayDinnerClosed(date) && (service === 'dinner' || !(LUNCH_SLOTS as readonly string[]).includes(time))) {
     return { ok: false, code: 'MONDAY_DINNER_CLOSED' };
   }
 

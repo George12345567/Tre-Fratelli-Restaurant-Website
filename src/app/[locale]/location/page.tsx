@@ -6,7 +6,10 @@ import { notFound } from 'next/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { ReservationForm } from '@/components/reservations/ReservationForm';
+import { DecemberOpeningBanner } from '@/components/announcements/DecemberOpeningBanner';
 import { restaurantOfficialInfo } from '@/data/restaurantDetails';
+import { restaurantSchedule } from '@/data/restaurantSchedule';
+import { getLocalized } from '@/data/types';
 import { MapPin, Phone, Clock } from 'lucide-react';
 
 interface PageProps {
@@ -41,6 +44,11 @@ export default async function LocationPage({ params }: PageProps) {
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[var(--palette-espresso)] tracking-tight">
           {t('location.title')}
         </h1>
+      </div>
+
+      {/* ── December Monday Evenings Open Highlight ── */}
+      <div className="mb-6 sm:mb-8">
+        <DecemberOpeningBanner locale={locale as Locale} compact />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -99,7 +107,12 @@ export default async function LocationPage({ params }: PageProps) {
             <div className="space-y-2.5 text-xs sm:text-sm text-[var(--palette-espresso)]/85">
               <div className="flex justify-between items-center py-1.5 border-b border-black/5">
                 <span className="font-semibold">{locale === 'it' ? 'Lunedì' : 'Monday'}</span>
-                <span className="font-mono font-bold text-[var(--palette-espresso)]">12:00 – 15:00</span>
+                <span className="font-mono font-bold text-[var(--palette-espresso)] text-end">
+                  12:00 – 15:00
+                  <span className="block text-[10px] font-sans font-semibold text-[var(--palette-italian-red)]">
+                    {locale === 'it' ? 'Dicembre: aperto anche la sera 18:30–00:00' : 'December: open evenings too 18:30–00:00'}
+                  </span>
+                </span>
               </div>
               <div className="flex justify-between items-center py-1.5 border-b border-black/5">
                 <span className="font-semibold">{locale === 'it' ? 'Martedì – Sabato' : 'Tuesday – Saturday'}</span>
@@ -112,8 +125,11 @@ export default async function LocationPage({ params }: PageProps) {
             </div>
 
             {/* Note & Direct Phone Call Advisory */}
-            <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200/70 text-xs text-amber-900 space-y-1">
-              <p className="leading-relaxed">
+            <div className="p-3.5 rounded-2xl bg-[var(--palette-warm-ivory)] border border-[var(--palette-italian-red)]/30 text-xs text-[var(--palette-espresso)] space-y-1.5">
+              <p className="font-semibold text-[var(--palette-italian-red)] leading-relaxed">
+                {getLocalized(restaurantSchedule.decemberHolidayNotice.highlight, locale)}
+              </p>
+              <p className="leading-relaxed text-[var(--palette-espresso)]/80">
                 {t('location.hours.note')}
               </p>
               <div className="pt-1 flex items-center justify-end text-[11px]">

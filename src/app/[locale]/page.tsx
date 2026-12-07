@@ -5,8 +5,10 @@ import { routing, type Locale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import { HeroSection } from '@/components/home/HeroSection';
+import { DecemberOpeningBanner } from '@/components/announcements/DecemberOpeningBanner';
 import { HomeMenuScrollSection } from '@/components/home/HomeMenuScrollSection';
 import { AboutRestaurantSection } from '@/components/home/AboutRestaurantSection';
+import { RealKitchenGallery } from '@/components/gallery/RealKitchenGallery';
 import { HomeEventsShowcaseSection } from '@/components/home/HomeEventsShowcaseSection';
 
 interface PageProps {
@@ -33,6 +35,11 @@ export default async function HomePage({ params }: PageProps) {
         }}
       />
 
+      {/* ── December Holiday & Monday Evening Opening Highlight ── */}
+      <div className="pt-8 sm:pt-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <DecemberOpeningBanner locale={locale as Locale} />
+      </div>
+
       {/* ── 2. Menu Categories Showcase (Scroll-Linked Parallax & Card Animations) ── */}
       <HomeMenuScrollSection locale={locale as Locale} />
 
@@ -44,6 +51,9 @@ export default async function HomePage({ params }: PageProps) {
           exploreRestaurant: t('home.exploreRestaurant'),
         }}
       />
+
+      {/* ── 3b. Real Kitchen & Dining Room Photo Showcase ── */}
+      <RealKitchenGallery locale={locale as Locale} variant="home" />
 
       {/* ── 4. News, Events & Saturday Karaoke Showcase (Person-Free AI Visuals) ── */}
       <HomeEventsShowcaseSection locale={locale as Locale} />

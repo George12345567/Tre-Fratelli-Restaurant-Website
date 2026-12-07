@@ -19,7 +19,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import type { Locale } from '@/i18n/routing';
-import { isMonday, restaurantSchedule } from '@/data/restaurantSchedule';
+import { isDecemberMonday, isMondayDinnerClosed, restaurantSchedule } from '@/data/restaurantSchedule';
 import { restaurantOfficialInfo } from '@/data/restaurantDetails';
 import { getLocalized } from '@/data/types';
 import {
@@ -75,8 +75,8 @@ export function ReservationForm({ locale }: ReservationFormProps) {
   const [formData, setFormData] = useState<FormFields>(() => ({
     date: tomorrowIso,
     guests: '2',
-    service: isMonday(tomorrowIso) ? 'lunch' : 'dinner',
-    time: isMonday(tomorrowIso) ? '13:00' : '20:30',
+    service: isMondayDinnerClosed(tomorrowIso) ? 'lunch' : 'dinner',
+    time: isMondayDinnerClosed(tomorrowIso) ? '13:00' : '20:30',
     name: '',
     phone: '',
     email: '',
@@ -87,7 +87,7 @@ export function ReservationForm({ locale }: ReservationFormProps) {
 
   const updateField = (field: keyof FormFields, value: string) => {
     setFormData((prev) => {
-      if (field === 'date' && isMonday(value)) {
+      if (field === 'date' && isMondayDinnerClosed(value)) {
         return { ...prev, date: value, service: 'lunch', time: '13:00' };
       }
       return { ...prev, [field]: value };
@@ -100,7 +100,7 @@ export function ReservationForm({ locale }: ReservationFormProps) {
   };
 
   const selectService = (service: 'lunch' | 'dinner') => {
-    if (service === 'dinner' && isMonday(formData.date)) return;
+    if (service === 'dinner' && isMondayDinnerClosed(formData.date)) return;
     const defaultTime = service === 'lunch' ? '13:00' : '20:30';
     setFormData((prev) => ({ ...prev, service, time: defaultTime }));
   };
@@ -118,7 +118,7 @@ export function ReservationForm({ locale }: ReservationFormProps) {
     setErrorMessage('');
     setShowPhoneFallback(false);
     if (
-      isMonday(formData.date) &&
+      isMondayDinnerClosed(formData.date) &&
       (formData.service === 'dinner' || !(lunchSlots as readonly string[]).includes(formData.time))
     ) {
       setErrorMessage(getLocalized(restaurantSchedule.mondayNotice, locale));
@@ -188,8 +188,8 @@ export function ReservationForm({ locale }: ReservationFormProps) {
     setFormData({
       date: tomorrowIso,
       guests: '2',
-      service: isMonday(tomorrowIso) ? 'lunch' : 'dinner',
-      time: isMonday(tomorrowIso) ? '13:00' : '20:30',
+      service: isMondayDinnerClosed(tomorrowIso) ? 'lunch' : 'dinner',
+      time: isMondayDinnerClosed(tomorrowIso) ? '13:00' : '20:30',
       name: '',
       phone: '',
       email: '',
@@ -465,7 +465,7 @@ export function ReservationForm({ locale }: ReservationFormProps) {
             <button
               type="button"
               onClick={() => selectService('dinner')}
-              disabled={isMonday(formData.date)}
+              disabled={isMondayDinnerClosed(formData.date)}
               className={`flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                 formData.service === 'dinner'
                   ? 'bg-white text-[var(--palette-italian-red)] shadow-xs'
@@ -477,9 +477,14 @@ export function ReservationForm({ locale }: ReservationFormProps) {
             </button>
           </div>
 
-          {isMonday(formData.date) && (
+          {isMondayDinnerClosed(formData.date) && (
             <p role="status" className="text-xs leading-relaxed text-[var(--palette-italian-red)]">
               {getLocalized(restaurantSchedule.mondayNotice, locale)}
+            </p>
+          )}
+          {isDecemberMonday(formData.date) && (
+            <p role="status" className="rounded-xl border border-[var(--palette-italian-red)]/25 bg-[var(--palette-warm-ivory)]/80 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-[var(--palette-italian-red)]">
+              {getLocalized(restaurantSchedule.decemberHolidayNotice.highlight, locale)} · 18:30 – 00:00
             </p>
           )}
 

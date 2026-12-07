@@ -13,9 +13,39 @@ export interface ScheduleRow {
 
 export const restaurantSchedule = {
   mondayNotice: {
-    it: 'Lunedì aperti solo a pranzo, 12:00–15:00. Chiusi la sera. Per le festività, conferma gli orari con noi.',
-    en: 'Monday: lunch only, 12:00–15:00. Closed in the evening. Please confirm holiday hours with us.',
+    it: 'Lunedì aperti solo a pranzo, 12:00–15:00 (nel mese di dicembre aperti anche tutti i lunedì sera, 18:30–00:00).',
+    en: 'Monday: lunch only, 12:00–15:00 (throughout December open every Monday evening too, 18:30–00:00).',
   } satisfies LocalizedText,
+  decemberHolidayNotice: {
+    badge: {
+      it: 'Dicembre · Apertura Straordinaria',
+      en: 'December · Special Holiday Hours',
+    } satisfies LocalizedText,
+    greeting: {
+      it: 'Auguriamo a tutti i nostri clienti buone feste',
+      en: 'Wishing all our guests happy holidays',
+    } satisfies LocalizedText,
+    highlight: {
+      it: 'Aperti per tutto il mese di dicembre, anche tutti i lunedì sera',
+      en: 'Open throughout the entire month of December, including every Monday evening',
+    } satisfies LocalizedText,
+    description: {
+      it: 'Vi comunichiamo che per tutto dicembre siamo aperti anche tutti i lunedì sera dalle 18:30 alle 00:00, oltre al consueto servizio del pranzo.',
+      en: 'We are pleased to welcome you every Monday evening throughout December (6:30 PM – 12:00 AM), in addition to regular lunch service.',
+    } satisfies LocalizedText,
+    cta: {
+      it: 'Prenota il lunedì sera',
+      en: 'Book Monday Evening',
+    } satisfies LocalizedText,
+    originalNoticeLabel: {
+      it: 'Vedi avviso del ristorante',
+      en: 'View restaurant notice',
+    } satisfies LocalizedText,
+    originalNoticeImage: {
+      it: '/images/gallery/avviso-dicembre-lunedi-aperto.webp',
+      en: '/images/gallery/avviso-dicembre-lunedi-aperto-en.webp',
+    } satisfies LocalizedText,
+  },
   rows: [
     {
       id: 'tue-sat',
@@ -75,4 +105,17 @@ export function isMonday(date: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const [year, month, day] = date.split('-').map(Number);
   return new Date(Date.UTC(year, month - 1, day)).getUTCDay() === 1;
+}
+
+export function isDecemberDate(date: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  return Number(date.split('-')[1]) === 12;
+}
+
+export function isDecemberMonday(date: string): boolean {
+  return isMonday(date) && isDecemberDate(date);
+}
+
+export function isMondayDinnerClosed(date: string): boolean {
+  return isMonday(date) && !isDecemberDate(date);
 }

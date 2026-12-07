@@ -6,6 +6,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { mainMenuCategoryConfigs, getCategoryData } from '@/data/menu/menuCategories';
 import { MenuCategoryCard } from './MenuCategoryCard';
+import { RealKitchenGallery } from '@/components/gallery/RealKitchenGallery';
 import { MenuPdfViewerModal } from './MenuPdfViewerModal';
 import { MenuAllergenLegendModal } from './MenuAllergenLegendModal';
 
@@ -143,7 +144,10 @@ export function MainMenuCategoriesGrid({ locale }: MainMenuCategoriesGridProps) 
         })}
       </section>
 
-      {/* ── 3. Modals ── */}
+      {/* ── 3. Real Kitchen & Dish Photography Gallery (All 12 Photos) ── */}
+      <RealKitchenGallery locale={locale} variant="menu" />
+
+      {/* ── 4. Modals ── */}
       <MenuPdfViewerModal
         isOpen={isPdfModalOpen}
         onClose={() => setIsPdfModalOpen(false)}

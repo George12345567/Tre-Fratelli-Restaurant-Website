@@ -26,6 +26,7 @@ export const antipastiDishes: Dish[] = [
     price: '€15,00',
     tags: ['meat'],
     allergens: ['1 - Glutine'],
+    image: '/images/gallery/affettato-misto-gnocco-fritto.webp',
   },
   {
     id: 'anti-terra-5',
@@ -50,6 +51,7 @@ export const antipastiDishes: Dish[] = [
     price: '€14,00',
     tags: ['vegetarian'],
     allergens: ['7 - Latte'],
+    image: '/images/gallery/tagliere-formaggi-fichi-india.webp',
   },
   {
     id: 'anti-terra-7',

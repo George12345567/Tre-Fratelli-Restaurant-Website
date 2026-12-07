@@ -368,7 +368,7 @@ export const pizzaDishes: Dish[] = [
     price: '€12,00',
     tags: ['signature', 'pizza', 'meat'],
     allergens: ['1 - Glutine', '7 - Latte'],
-    image: '/images/dishes/pizza/pizza-tre-fratelli-speciale.webp',
+    image: '/images/gallery/pizza-tre-fratelli-dettaglio.webp',
   },
   {
     id: 'piz-31',

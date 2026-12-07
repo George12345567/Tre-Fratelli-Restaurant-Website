@@ -208,7 +208,10 @@ export async function Footer({ locale }: FooterProps) {
               ))}
             </div>
 
-            <p className="text-[9.5px] text-amber-200/85 italic leading-relaxed pt-0.5">
+            <p className="text-[10px] font-semibold text-amber-200 leading-relaxed pt-0.5">
+              {getLocalized(restaurantSchedule.decemberHolidayNotice.highlight, locale)}
+            </p>
+            <p className="text-[9.5px] text-[var(--palette-stone-beige)]/75 italic leading-relaxed">
               {getLocalized(restaurantSchedule.mondayNotice, locale)}
             </p>
           </div>
@@ -377,7 +380,10 @@ export async function Footer({ locale }: FooterProps) {
                 </div>
               ))}
 
-              <p className="text-[11px] text-[var(--palette-stone-beige)]/75 italic pt-1 leading-snug">
+              <p className="text-[11px] font-semibold text-amber-200 pt-1 leading-snug">
+                {getLocalized(restaurantSchedule.decemberHolidayNotice.highlight, locale)}
+              </p>
+              <p className="text-[11px] text-[var(--palette-stone-beige)]/75 italic leading-snug">
                 {t('location.hours.note')}
               </p>
             </div>

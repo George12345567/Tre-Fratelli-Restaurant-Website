@@ -396,6 +396,7 @@ export const primiDishes: Dish[] = [
     price: '€40,00',
     tags: ['seafood'],
     allergens: ['1 - Glutine', '2 - Crostacei', '4 - Pesce', '14 - Molluschi'],
+    image: '/images/gallery/paella-di-mare-padella.webp',
   },
   {
     id: 'primi-mare-19',

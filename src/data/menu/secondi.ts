@@ -538,6 +538,7 @@ export const secondiDishes: Dish[] = [
     price: '€24,00',
     tags: ['signature', 'seafood'],
     allergens: ['2 - Crostacei', '4 - Pesce', '14 - Molluschi'],
+    image: '/images/gallery/grigliata-mista-pesce-trio.webp',
   },
   {
     id: 'sec-pesce-18',

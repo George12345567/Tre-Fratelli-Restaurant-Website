@@ -11,6 +11,7 @@ import { restaurantOfficialInfo } from '@/data/restaurantDetails';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import { restaurantSchedule } from '@/data/restaurantSchedule';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { DecemberOpeningBanner } from '@/components/announcements/DecemberOpeningBanner';
 import { EventsMedia } from './EventsMedia';
 
 export function EventsExplorer({ locale }: { locale: Locale }) {
@@ -39,6 +40,9 @@ export function EventsExplorer({ locale }: { locale: Locale }) {
           <h2 id="events-programme-title" className="font-serif text-2xl sm:text-4xl leading-tight">{text('programme')}</h2>
           <p className="mt-4 max-w-2xl text-xs sm:text-sm leading-relaxed text-[var(--palette-espresso)]/70">{text('notice')}</p>
           <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[var(--palette-italian-red)]">{getLocalized(restaurantSchedule.mondayNotice, locale)}</p>
+          <div className="mt-5">
+            <DecemberOpeningBanner locale={locale} compact />
+          </div>
         </ScrollReveal>
         <div role="group" aria-label={text('programme')} className="flex flex-wrap gap-x-5 gap-y-1 mt-7 border-b border-[var(--palette-aged-brass)]/25">
           {(['all', 'music', 'seasonal', 'celebration'] as const).map((key) => (
