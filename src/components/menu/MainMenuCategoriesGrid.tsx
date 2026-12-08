@@ -144,7 +144,7 @@ export function MainMenuCategoriesGrid({ locale }: MainMenuCategoriesGridProps) 
         })}
       </section>
 
-      {/* ── 3. Real Kitchen & Dish Photography Gallery (All 12 Photos) ── */}
+      {/* ── 3. Real Kitchen & Dish Photography Gallery (All 8 Remastered Photos) ── */}
       <RealKitchenGallery locale={locale} variant="menu" />
 
       {/* ── 4. Modals ── */}

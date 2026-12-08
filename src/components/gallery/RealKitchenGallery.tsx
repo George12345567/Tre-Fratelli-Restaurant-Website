@@ -2,8 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, Camera, ZoomIn } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
+import { Camera, ZoomIn } from 'lucide-react';
 import type { Locale } from '@/i18n/routing';
 import { getLocalized } from '@/data/types';
 import {
@@ -63,7 +62,7 @@ function ScrollFlipPhoto({ photo, index, locale, onInspect }: ScrollFlipPhotoPro
           type="button"
           onClick={() => onInspect(index)}
           aria-label={`${title} — ${locale === 'it' ? 'Ingrandisci foto' : 'Inspect photo'}`}
-          className="group relative block w-full aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden bg-[var(--palette-stone-beige-light)] shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--palette-italian-red)]"
+          className="group relative block w-full aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden bg-[var(--surface)] border border-[var(--palette-stone-beige)]/35 shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--palette-italian-red)]"
         >
           <img
             src={photo.src}
@@ -91,10 +90,7 @@ export function RealKitchenGallery({ locale, variant }: RealKitchenGalleryProps)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const visiblePhotos = useMemo(() => {
-    if (variant === 'home') {
-      return kitchenGalleryPhotos.filter((photo) => photo.featuredOnHome);
-    }
-    if (activeCategory === 'all') {
+    if (variant === 'home' || activeCategory === 'all') {
       return kitchenGalleryPhotos;
     }
     return kitchenGalleryPhotos.filter((photo) => photo.category === activeCategory);
@@ -114,6 +110,10 @@ export function RealKitchenGallery({ locale, variant }: RealKitchenGalleryProps)
   }, []);
 
   const isHome = variant === 'home';
+  const gridColsClass =
+    visiblePhotos.length > 3
+      ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8';
 
   return (
     <section
@@ -126,44 +126,28 @@ export function RealKitchenGallery({ locale, variant }: RealKitchenGalleryProps)
       }
     >
       {/* Clean Editorial Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 sm:pb-8">
-        <div className="space-y-2 text-start max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--palette-italian-red)]">
-            <Camera size={14} aria-hidden="true" />
-            <span>
-              {locale === 'it'
-                ? 'Scatti Reali dalla Cucina'
-                : 'Real Kitchen Photography'}
-            </span>
-          </div>
-
-          <h2
-            id={isHome ? 'home-gallery-heading' : 'menu-gallery-heading'}
-            className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--palette-espresso)] tracking-tight"
-          >
-            {isHome
-              ? locale === 'it'
-                ? 'I Nostri Piatti, Dal Vivo'
-                : 'Our Dishes, Fresh From the Pass'
-              : locale === 'it'
-                ? 'Galleria Reale dei Piatti'
-                : 'Real Dish Gallery'}
-          </h2>
+      <div className="space-y-2 text-start max-w-2xl pb-6 sm:pb-8">
+        <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--palette-italian-red)]">
+          <Camera size={14} aria-hidden="true" />
+          <span>
+            {locale === 'it'
+              ? 'Scatti Reali dalla Cucina'
+              : 'Real Kitchen Photography'}
+          </span>
         </div>
 
-        {isHome && (
-          <Link
-            href="/menu#menu-real-gallery"
-            className="inline-flex min-h-11 items-center gap-2 self-start md:self-auto px-5 py-2.5 rounded-full bg-[var(--palette-espresso)] hover:bg-[var(--palette-italian-red)] text-[var(--palette-warm-ivory)] text-xs sm:text-sm font-semibold transition-colors shrink-0"
-          >
-            <span>
-              {locale === 'it'
-                ? `Tutte le ${kitchenGalleryPhotos.length} foto nel Menù`
-                : `All ${kitchenGalleryPhotos.length} photos in Menu`}
-            </span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        )}
+        <h2
+          id={isHome ? 'home-gallery-heading' : 'menu-gallery-heading'}
+          className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--palette-espresso)] tracking-tight"
+        >
+          {isHome
+            ? locale === 'it'
+              ? 'I Nostri Piatti, Dal Vivo'
+              : 'Our Dishes, Fresh From the Pass'
+            : locale === 'it'
+              ? 'Galleria Reale dei Piatti'
+              : 'Real Dish Gallery'}
+        </h2>
       </div>
 
       {/* Category Filter Pills (Menu Gallery) */}
@@ -204,7 +188,7 @@ export function RealKitchenGallery({ locale, variant }: RealKitchenGalleryProps)
       )}
 
       {/* Pure Unboxed Photo Scroll Grid with 3D Scroll-Flip Motion */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div className={`grid ${gridColsClass}`}>
         {visiblePhotos.map((photo, index) => (
           <ScrollFlipPhoto
             key={photo.id}
@@ -216,7 +200,7 @@ export function RealKitchenGallery({ locale, variant }: RealKitchenGalleryProps)
         ))}
       </div>
 
-      {/* Full-Screen Lightbox */}
+      {/* Image-Only Full-Screen Lightbox */}
       <GalleryLightboxModal
         photos={visiblePhotos}
         activeIndex={lightboxIndex}

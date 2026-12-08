@@ -63,7 +63,7 @@ export const contorniDishes: Dish[] = [
     price: '€12,00',
     tags: ['meat'],
     allergens: ['7 - Latte', '11 - Semi di sesamo'],
-    image: '/images/gallery/insalata-straccetti-manzo-alto.webp',
+    image: '/images/gallery/insalata-straccetti-manzo.webp',
   },
   {
     id: 'ins-pollo',

@@ -4,7 +4,6 @@ export interface EditorialPhoto {
     it: string;
     en: string;
   };
-  objectPosition?: 'top' | 'center';
 }
 
 const seafoodStartersGallery: EditorialPhoto[] = [
@@ -70,13 +69,6 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
         en: 'Traditional Seafood Paella for 2 with Scampi & Prawns',
       },
     },
-    {
-      src: '/images/gallery/paella-di-mare-servizio.webp',
-      caption: {
-        it: 'Paella di Mare Fumante Pronta per la Tavola',
-        en: 'Steaming Seafood Paella Ready for Table Sharing',
-      },
-    },
   ],
 
   // ── Primi di Mare ──
@@ -139,31 +131,23 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
       },
     },
     {
-      src: '/images/gallery/sala-servizio-grigliata-mare.webp',
-      caption: {
-        it: 'Tre Portate di Grigliata di Pesce Servite in Sala',
-        en: 'Three Grilled Seafood Platters Served Fresh in Our Dining Hall',
-      },
-      objectPosition: 'top',
-    },
-    {
       src: '/images/dishes/secondi-piatti/astice-gamberoni-alla-brace.webp',
       caption: {
         it: 'Astice & Gamberoni Reali alla Griglia',
         en: 'Grilled Royal Lobster & King Prawns',
       },
     },
+    {
+      src: '/images/dishes/secondi-piatti/grigliata-mista-pesce-calamari.webp',
+      caption: {
+        it: 'Grigliata Mista del Mare con Calamari & Gamberi',
+        en: 'Mixed Catch Seafood Grill with Calamari & Prawns',
+      },
+    },
   ],
 
   // ── Pizze Tradizionali ──
   'piz-classiche': [
-    {
-      src: '/images/gallery/pizze-tre-fratelli-pass.webp',
-      caption: {
-        it: 'Pizze Tre Fratelli Appena Sfornate al Pass',
-        en: 'Tre Fratelli House Pizzas Fresh from the Wood-Fired Oven',
-      },
-    },
     {
       src: '/images/gallery/pizza-tre-fratelli-dettaglio.webp',
       caption: {
@@ -178,22 +162,29 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
         en: 'Authentic Neapolitan Margherita with Puffy Crust',
       },
     },
+    {
+      src: '/images/dishes/pizza/pizza-salsiccia-friarielli.webp',
+      caption: {
+        it: 'Pizza con Salsiccia Nostrana & Friarielli Napoletani',
+        en: 'Neapolitan Sourdough Pizza with Sausage & Wild Friarielli',
+      },
+    },
   ],
 
   // ── Grandi Insalatone ──
   'con-insalatone': [
     {
-      src: '/images/gallery/insalata-straccetti-manzo-alto.webp',
+      src: '/images/gallery/insalata-straccetti-manzo.webp',
       caption: {
         it: 'Insalatona di Carne con Bufala & Scaglie di Formaggio',
         en: 'Beef Strips, Buffalo Mozzarella & Shaved Cheese Salad',
       },
     },
     {
-      src: '/images/gallery/insalata-straccetti-manzo-angolata.webp',
+      src: '/images/dishes/contorni-insalate/insalata-mediterranea-parmigiano.webp',
       caption: {
-        it: 'Straccetti di Manzo Glassati con Lattuga Fresca & Agrumi',
-        en: 'Balsamic-Glazed Beef Strips Salad with Fresh Citrus',
+        it: 'Insalata Mediterranea con Scaglie di Parmigiano Reggiano',
+        en: 'Mediterranean Garden Salad with Parmigiano Flakes',
       },
     },
     {
