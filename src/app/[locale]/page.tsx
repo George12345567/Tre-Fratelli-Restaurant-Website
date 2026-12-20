@@ -8,7 +8,6 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { DecemberOpeningBanner } from '@/components/announcements/DecemberOpeningBanner';
 import { HomeMenuScrollSection } from '@/components/home/HomeMenuScrollSection';
 import { AboutRestaurantSection } from '@/components/home/AboutRestaurantSection';
-import { RealKitchenGallery } from '@/components/gallery/RealKitchenGallery';
 import { HomeEventsShowcaseSection } from '@/components/home/HomeEventsShowcaseSection';
 
 interface PageProps {
@@ -51,9 +50,6 @@ export default async function HomePage({ params }: PageProps) {
           exploreRestaurant: t('home.exploreRestaurant'),
         }}
       />
-
-      {/* ── 3b. Real Kitchen & Dining Room Photo Showcase ── */}
-      <RealKitchenGallery locale={locale as Locale} variant="home" />
 
       {/* ── 4. News, Events & Saturday Karaoke Showcase (Person-Free AI Visuals) ── */}
       <HomeEventsShowcaseSection locale={locale as Locale} />

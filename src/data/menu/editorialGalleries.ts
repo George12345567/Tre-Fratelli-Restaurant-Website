@@ -34,24 +34,24 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Antipasti di Terra ──
   'anti-terra': [
     {
-      src: '/images/gallery/affettato-misto-gnocco-fritto.webp',
+      src: '/images/dishes/antipasti/tagliere-salumi-parma.webp',
       caption: {
-        it: 'Affettato Misto Nostrano con Gnocco Fritto Caldo',
+        it: 'Gran Tagliere di Salumi Nostrani con Gnocco Fritto',
         en: 'Artisanal Italian Cured Meats Platter with Warm Gnocco Fritto',
       },
     },
     {
-      src: '/images/gallery/tagliere-formaggi-fichi-india.webp',
+      src: '/images/dishes/antipasti/tagliere-formaggi-burrata.webp',
       caption: {
-        it: 'Formaggi Misti Selezionati con Fichi d’India, Agrumi & Olive',
-        en: 'Mixed Selected Italian Cheeses with Prickly Pears, Citrus & Olives',
+        it: 'Burrata Pugliese Fresca & Formaggi Selezionati',
+        en: 'Fresh Pugliese Burrata & Selected Artisanal Cheeses',
       },
     },
     {
-      src: '/images/gallery/tagliere-formaggi-piatto-blu.webp',
+      src: '/images/dishes/antipasti/bruschette-tradizionali-pomodoro.webp',
       caption: {
-        it: 'Gran Tagliere di Formaggi con Pomodori Secchi & Olive',
-        en: 'Artisanal Cheese Board with Sun-Dried Tomatoes & Olives',
+        it: 'Bruschette Tradizionali al Pomodoro San Marzano & Basilico',
+        en: 'Traditional San Marzano Tomato & Fresh Basil Bruschette',
       },
     },
   ],
@@ -59,17 +59,6 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Antipasti di Mare & Crudité ──
   'anti-mare': seafoodStartersGallery,
   'raw-crudite': seafoodStartersGallery,
-
-  // ── Specialità al Forno & Paella ──
-  'primi-crosta': [
-    {
-      src: '/images/gallery/paella-di-mare-padella.webp',
-      caption: {
-        it: 'Paella di Pesce x2 Persone con Scampi & Gamberoni',
-        en: 'Traditional Seafood Paella for 2 with Scampi & Prawns',
-      },
-    },
-  ],
 
   // ── Primi di Mare ──
   'primi-mare': [
@@ -124,13 +113,6 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Pesce Fresco ──
   'sec-pesce': [
     {
-      src: '/images/gallery/grigliata-mista-pesce-trio.webp',
-      caption: {
-        it: 'Grigliata Mista di Pesce Fresco del Giorno',
-        en: 'Fresh Daily Mixed Mediterranean Seafood Grill',
-      },
-    },
-    {
       src: '/images/dishes/secondi-piatti/astice-gamberoni-alla-brace.webp',
       caption: {
         it: 'Astice & Gamberoni Reali alla Griglia',
@@ -149,17 +131,17 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Pizze Tradizionali ──
   'piz-classiche': [
     {
-      src: '/images/gallery/pizza-tre-fratelli-dettaglio.webp',
-      caption: {
-        it: 'Pizza Tre Fratelli con Crudo, Rucola, Grana & Pomodorini',
-        en: 'Tre Fratelli Signature Pizza with Parma Ham, Rocket & Grana',
-      },
-    },
-    {
       src: '/images/dishes/pizza/pizza-margherita-crudo-cornicione.webp',
       caption: {
         it: 'Pizza Margherita Verace con Cornicione a Canotto',
         en: 'Authentic Neapolitan Margherita with Puffy Crust',
+      },
+    },
+    {
+      src: '/images/dishes/pizza/pizza-tre-fratelli-parma.webp',
+      caption: {
+        it: 'Pizza Tre Fratelli con Prosciutto di Parma & Burrata',
+        en: 'Tre Fratelli Signature Pizza with Parma Ham & Burrata',
       },
     },
     {
@@ -174,13 +156,6 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
   // ── Grandi Insalatone ──
   'con-insalatone': [
     {
-      src: '/images/gallery/insalata-straccetti-manzo.webp',
-      caption: {
-        it: 'Insalatona di Carne con Bufala & Scaglie di Formaggio',
-        en: 'Beef Strips, Buffalo Mozzarella & Shaved Cheese Salad',
-      },
-    },
-    {
       src: '/images/dishes/contorni-insalate/insalata-mediterranea-parmigiano.webp',
       caption: {
         it: 'Insalata Mediterranea con Scaglie di Parmigiano Reggiano',
@@ -192,6 +167,13 @@ export const subsectionEditorialGalleries: Record<string, EditorialPhoto[]> = {
       caption: {
         it: 'Insalata di Mare Fresca con Calamari & Polpo',
         en: 'Fresh Seafood Salad with Squid and Marinated Octopus',
+      },
+    },
+    {
+      src: '/images/dishes/contorni-insalate/straccetti-manzo-misticanza.webp',
+      caption: {
+        it: 'Insalata con Straccetti di Manzo & Pomodorini',
+        en: 'Warm Beef Strips Salad with Cherry Tomatoes and Greens',
       },
     },
   ],
